@@ -10,9 +10,9 @@
 #define R_ON() WRITE_REGISTER(0x10180400, 1)
 #define G_OFF() WRITE_REGISTER(0x10180100, 0)
 
-/* Sweep range @ 40 MHz timer clock (Smaller ARR = Higher Pitch) */
-#define ARR_HIGH_PITCH 11362   /* ~3520 Hz (A7) */
+/* Sweep range @ 40 MHz timer clock (Larger ARR = Lower Pitch) */
 #define ARR_LOW_PITCH  30325   /* ~1319 Hz (E6) */
+#define ARR_HIGH_PITCH 11362   /* ~3520 Hz (A7) */
 #define ARR_REST       0
 
 static void pwm_init(void)
@@ -51,8 +51,8 @@ int fw_main(void)
 
     while (1)
     {
-        /* Sweep from high pitch (small ARR) to low pitch (large ARR) */
-        for (arr = ARR_HIGH_PITCH; arr <= ARR_LOW_PITCH; arr += 100)
+        /* Sweep from low pitch (large ARR) to high pitch (small ARR) */
+        for (arr = ARR_LOW_PITCH; arr >= ARR_HIGH_PITCH; arr -= 100)
         {
             set_tune(arr);
             delay_us(100);
@@ -65,4 +65,3 @@ int fw_main(void)
 
     return 0;
 }
-
